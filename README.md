@@ -82,3 +82,44 @@ Where n represents the number of parcels, W represents vehicle capacity, V repre
 | Selected parcels | 4 |
 | Vehicle capacity | 15 kg |
 | Total selected
+
+## Additional Features
+
+- Graphical representation of the courier road network.
+- Highlighted delivery routes with road distance labels.
+- Automatic route visualization using Matplotlib and NetworkX.
+- Dataset validation and error handling.
+- Ten advanced test cases covering algorithm correctness and boundary conditions.
+
+## Delivery Route Visualization
+
+![Delivery Route](results/delivery_route.png)
+
+The graph represents the warehouse, selected delivery locations, other locations and the roads used during delivery.
+
+## Performance Visualization
+
+![Runtime Comparison](results/runtime_comparison.png)
+
+![Individual Algorithm Performance](results/individual_performance.png)
+
+## Advanced Testing
+
+Run the following command:
+
+`python test_cases.py`
+
+The test suite covers empty inputs, equal deadlines, insufficient capacity, disconnected graphs, invalid road distances and duplicate delivery destinations.
+
+## Final Delivery Results
+
+- Selected parcels: P6, P1, P4, P5
+- Deferred parcels: P2, P3
+- Maximum priority score: 28
+- Vehicle utilization: 100%
+- Total delivery distance: 30 km
+- Delivery route: Warehouse → A → D → E → F → Warehouse
+
+## Algorithm Implementation
+
+All four core algorithms are implemented manually in Python. NetworkX and Matplotlib are used only for graphical visualization and performance reporting.
