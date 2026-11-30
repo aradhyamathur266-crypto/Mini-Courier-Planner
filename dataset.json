@@ -1,0 +1,24 @@
+{
+    "vehicle_capacity": 15,
+    "warehouse": "Warehouse",
+    "parcels": [
+        {"id": "P1", "destination": "A", "weight": 4, "priority": 8, "deadline": 2},
+        {"id": "P2", "destination": "B", "weight": 6, "priority": 10, "deadline": 1},
+        {"id": "P3", "destination": "C", "weight": 3, "priority": 5, "deadline": 4},
+        {"id": "P4", "destination": "D", "weight": 5, "priority": 7, "deadline": 3},
+        {"id": "P5", "destination": "E", "weight": 2, "priority": 4, "deadline": 5},
+        {"id": "P6", "destination": "F", "weight": 4, "priority": 9, "deadline": 2}
+    ],
+    "roads": [
+        ["Warehouse", "A", 4],
+        ["Warehouse", "B", 6],
+        ["A", "B", 2],
+        ["A", "C", 5],
+        ["B", "D", 4],
+        ["C", "D", 3],
+        ["C", "E", 6],
+        ["D", "E", 2],
+        ["D", "F", 5],
+        ["E", "F", 3]
+    ]
+}
