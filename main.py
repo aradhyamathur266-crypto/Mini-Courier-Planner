@@ -1,6 +1,7 @@
 import json
 import time
 from pathlib import Path
+from validation import validate_dataset
 from visualization import visualize_route
 from sorting import merge_sort
 from knapsack import knapsack
@@ -14,6 +15,8 @@ def main():
 
     with open(dataset, "r") as file:
         data = json.load(file)
+
+    validate_dataset(data)
 
     parcels = data["parcels"]
     capacity = data["vehicle_capacity"]
@@ -165,4 +168,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (ValueError, KeyError, TypeError, OSError) as error:
+        print(f"\nError: {error}")
