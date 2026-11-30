@@ -1,7 +1,7 @@
 import json
 import time
 from pathlib import Path
-
+from visualization import visualize_route
 from sorting import merge_sort
 from knapsack import knapsack
 from dijkstra import build_graph, dijkstra, reconstruct_path
@@ -129,7 +129,13 @@ def main():
     print(" -> ".join(detailed_path))
 
     print(f"\nTotal Travel Distance: {total_distance} km")
-
+    visualize_route(
+        data["roads"],
+        warehouse,
+        selected,
+        detailed_path,
+        total_distance
+    )
     # PHASE 5: Performance Analysis
 
     print("\n5. ALGORITHM PERFORMANCE REPORT")
