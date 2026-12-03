@@ -1,458 +1,213 @@
 
-<div align="center">
+<h1 align="center">Mini-Courier Planner</h1>
 
-# 📦 Mini-Courier Planner
+<p align="center">
+An intelligent courier planning system that integrates parcel prioritization,
+capacity-constrained package selection, shortest-path computation and delivery
+route optimization using fundamental algorithm design techniques.
+</p>
 
-### Intelligent Delivery Optimization System
+<p align="center">
+  <img src="results/delivery_route.png" width="80%" alt="Delivery Route Visualization">
+</p>
 
-An algorithm-driven courier planning system for efficient parcel prioritization, optimal vehicle loading, shortest-path computation and delivery route optimization.
+<p align="center">
+  <b>4 Parcels Selected &nbsp; | &nbsp; 100% Vehicle Utilization &nbsp; | &nbsp; 30 km Delivery Route</b>
+</p>
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Algorithms](https://img.shields.io/badge/Algorithms-Design%20%26%20Analysis-2563EB?style=for-the-badge)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-orange?style=for-the-badge)
-![NetworkX](https://img.shields.io/badge/NetworkX-Graph%20Processing-green?style=for-the-badge)
+<details>
+<summary><b>View Complete Execution Output</b></summary>
 
-**Design and Analysis of Algorithms | Academic Capstone Project**
+<br>
 
-</div>
+**Part 1 — Dataset and Algorithm Processing**
 
----
+<img src="screenshots/execution_part_1.png" width="100%">
 
-## 📑 Table of Contents
+**Part 2 — Package Selection and Route Optimization**
 
-- [Project Overview](#project-overview)
-- [Problem Statement](#problem-statement)
-- [Project Objectives](#project-objectives)
-- [Key Features](#key-features)
-- [Algorithms Used](#algorithms-used)
-- [System Workflow](#system-workflow)
-- [Repository Structure](#repository-structure)
-- [Dataset Configuration](#dataset-configuration)
-- [Installation and Execution](#installation-and-execution)
-- [Execution Results](#execution-results)
-- [Route Visualization](#route-visualization)
-- [Performance Analysis](#performance-analysis)
-- [Complexity Analysis](#complexity-analysis)
-- [Testing and Validation](#testing-and-validation)
-- [Final Results](#final-results)
-- [Limitations and Future Scope](#limitations-and-future-scope)
-- [Conclusion](#conclusion)
+<img src="screenshots/execution_part_2.png" width="100%">
 
----
+**Final Execution Summary**
 
-## Project Overview
+<img src="screenshots/execution_summary.png" width="80%">
 
-Mini-Courier Planner is a Python-based delivery optimization system developed to demonstrate the practical application of fundamental algorithm design techniques in courier and logistics management.
+[Complete Execution Report](results/delivery_report.txt)
 
-The system processes incoming parcels, prioritizes deliveries according to deadlines and priority scores, selects an optimal combination of parcels within the vehicle's capacity, computes shortest paths across a road network and generates an efficient delivery route.
+</details>
 
-The project integrates four major algorithmic approaches:
+<details>
+<summary><b>View Performance and Scalability Graphs</b></summary>
 
-- Divide and Conquer
-- Dynamic Programming
-- Graph Algorithms
-- Greedy Optimization
+<br>
 
-It also includes graphical route visualization, automated correctness testing, input validation and performance benchmarking across multiple dataset sizes.
+**Combined Runtime Comparison**
+
+<img src="results/runtime_comparison.png" width="90%">
+
+**Individual Algorithm Performance**
+
+<img src="results/individual_performance.png" width="90%">
+
+[Runtime Dataset](results/runtime_results.csv)
+
+</details>
 
 ---
 
-## Problem Statement
+## 1. Problem Statement
 
-Courier delivery systems frequently encounter challenges such as limited vehicle capacity, varying parcel priorities, delivery deadlines and inefficient route selection.
+Courier delivery systems must efficiently manage parcels with different weights,
+priorities and deadlines while operating under limited vehicle capacity and
+varying road distances.
 
-Design and implement an intelligent courier planning system that addresses parcel prioritization, capacity-constrained package selection, shortest-path computation and delivery route optimization while evaluating the efficiency and scalability of the implemented algorithms.
+Mini-Courier Planner addresses these challenges through a sequential
+algorithmic approach that maximizes the total priority of selected parcels
+and generates an efficient delivery route across a weighted road network.
 
----
+## 2. How It Works
 
-## Project Objectives
+Given a collection of parcels, a vehicle capacity and a connected road
+network, the system performs four major operations:
 
-- Prioritize incoming parcels based on delivery deadlines and priority scores.
-- Maximize the total priority of selected parcels without exceeding vehicle capacity.
-- Determine shortest paths between locations in a weighted road network.
-- Generate an efficient delivery route covering selected destinations.
-- Evaluate algorithm correctness, execution time and scalability through systematic testing.
+**1. Parcel Prioritization — Merge Sort**
 
----
+Incoming parcels are sorted according to their delivery deadlines.
+For equal deadlines, parcels with higher priority scores are placed first.
+Merge Sort uses the Divide and Conquer technique to efficiently organize
+the delivery queue.
 
-## Key Features
+**2. Optimal Package Selection — 0/1 Knapsack**
 
-| Feature | Description |
-|---|---|
-| Parcel Prioritization | Organizes parcels according to deadline and priority |
-| Optimal Package Selection | Maximizes total parcel priority within vehicle capacity |
-| Dynamic Programming Table | Displays intermediate Knapsack computations |
-| Graph Processing | Represents the city road network using an adjacency list |
-| Shortest Path Computation | Calculates minimum distances from the warehouse |
-| Route Optimization | Generates a delivery route using the Nearest Neighbour heuristic |
-| Route Visualization | Graphically represents the road network and selected delivery route |
-| Performance Benchmarking | Measures algorithm execution times across four dataset categories |
-| Input Validation | Detects invalid dataset configurations |
-| Automated Testing | Verifies algorithm correctness and handles edge cases |
-| Report Generation | Stores execution reports, runtime data and graphical results |
+Dynamic Programming determines the combination of parcels that maximizes
+the total priority score without exceeding the vehicle's weight capacity.
+The program also displays the complete DP table and reconstructs the
+selected parcel combination.
 
----
+**3. Shortest Path Computation — Dijkstra's Algorithm**
 
-## Algorithms Used
+The road network is represented as an undirected weighted graph.
+Dijkstra's Algorithm uses a priority queue to calculate the shortest
+distances and corresponding paths between locations.
 
-### 1. Merge Sort — Parcel Prioritization
+**4. Delivery Route Planning — Nearest Neighbour TSP**
 
-**Algorithmic Technique:** Divide and Conquer
+Starting from the warehouse, the algorithm repeatedly visits the nearest
+unvisited delivery destination using shortest-path distances.
+After covering all selected destinations, the vehicle returns to the warehouse.
 
-Merge Sort organizes incoming parcels according to their delivery urgency.
+This greedy heuristic produces an approximate delivery route without
+guaranteeing a globally optimal TSP solution.
 
-The sorting criteria are:
+### Algorithm Complexity
 
-1. Earlier delivery deadlines are prioritized.
-2. If deadlines are equal, parcels with higher priority scores are placed first.
+| Algorithm | Design Technique | Time Complexity | Space Complexity |
+|---|---|---|---|
+| Merge Sort | Divide and Conquer | O(n log n) | O(n) |
+| 0/1 Knapsack | Dynamic Programming | O(nW) | O(nW) |
+| Dijkstra | Greedy | O((V + E) log V) | O(V + E) |
+| Nearest Neighbour TSP | Greedy Heuristic | O((k + 1)(V + E) log V + k²) | O(V + E + kV) |
 
-The algorithm recursively divides the parcel list into smaller sublists and merges them in sorted order.
+*n: parcels, W: vehicle capacity, V: vertices, E: edges, k: selected destinations.*
 
-**Pseudocode**
-
-```text
-MERGE_SORT(parcels):
-    If size of parcels <= 1:
-        Return parcels
-
-    Divide parcels into left and right halves
-
-    Recursively sort both halves
-
-    Merge using deadline and priority
-
-    Return sorted parcels
-```
-
-**Time Complexity:** O(n log n)
-
-**Implementation:** [sorting.py](algorithms/sorting.py)
-
----
-
-### 2. 0/1 Knapsack — Optimal Package Selection
-
-**Algorithmic Technique:** Dynamic Programming
-
-Each parcel has an associated weight and priority score. The objective is to select a combination of parcels that maximizes the total priority without exceeding the vehicle's maximum carrying capacity.
-
-Each parcel can either be selected completely or excluded.
-
-The Dynamic Programming recurrence is:
-
-```text
-If weight[i] <= capacity:
-
-    DP[i][capacity] = max(
-        DP[i-1][capacity],
-        priority[i] + DP[i-1][capacity-weight[i]]
-    )
-
-Otherwise:
-
-    DP[i][capacity] = DP[i-1][capacity]
-```
-
-The optimal parcel combination is reconstructed by tracing the completed DP table.
-
-The system also displays the DP table during execution to demonstrate intermediate optimization decisions.
-
-**Time Complexity:** O(nW)
-
-**Implementation:** [knapsack.py](algorithms/knapsack.py)
-
----
-
-### 3. Dijkstra's Algorithm — Shortest Path Computation
-
-**Algorithmic Technique:** Greedy Graph Algorithm
-
-The city road network is represented as an undirected weighted graph, where:
-
-- Vertices represent delivery locations and the warehouse.
-- Edges represent roads connecting locations.
-- Edge weights represent travel distances.
-
-Dijkstra's Algorithm computes the shortest distance from a source location to all reachable vertices using a priority queue.
-
-**Pseudocode**
-
-```text
-DIJKSTRA(graph, source):
-    Initialize all distances to infinity
-    Set source distance to zero
-    Insert source into priority queue
-
-    While priority queue is not empty:
-        Extract vertex with minimum distance
-
-        For each neighbouring vertex:
-            Calculate alternative distance
-
-            If alternative distance is smaller:
-                Update distance and parent
-                Insert updated vertex into queue
-
-    Return distances and parents
-```
-
-**Time Complexity:** O((V + E) log V)
-
-**Implementation:** [dijkstra.py](algorithms/dijkstra.py)
-
----
-
-### 4. Nearest Neighbour TSP — Delivery Route Optimization
-
-**Algorithmic Technique:** Greedy Heuristic
-
-The Travelling Salesman Problem is approached using the Nearest Neighbour heuristic.
-
-Starting from the warehouse, the algorithm repeatedly selects the nearest unvisited delivery destination using shortest-path distances.
-
-After visiting all selected destinations, the vehicle returns to the warehouse.
-
-**Pseudocode**
-
-```text
-NEAREST_NEIGHBOUR(graph, warehouse, destinations):
-    Set current location to warehouse
-
-    While unvisited destinations remain:
-        Calculate shortest distances
-        Select nearest unvisited destination
-        Add destination to route
-        Update current location
-
-    Return to warehouse
-
-    Return route and total distance
-```
-
-The algorithm generates an efficient approximate route rather than guaranteeing the globally optimal TSP solution.
-
-**Implementation:** [tsp.py](algorithms/tsp.py)
-
----
-
-## System Workflow
+## 3. System Workflow
 
 ```mermaid
-flowchart TD
-    A[Load Parcel and Road Dataset] --> B[Validate Input]
-    B --> C[Build City Road Network]
-    C --> D[Merge Sort - Parcel Prioritization]
-    D --> E[0/1 Knapsack - Package Selection]
-    E --> F[Dijkstra - Shortest Paths]
-    F --> G[Nearest Neighbour TSP]
-    G --> H[Optimized Delivery Route]
-    H --> I[Route Visualization]
-    H --> J[Final Delivery Summary]
-    K[Performance Testing] --> L[Runtime Analysis]
-    L --> M[CSV Reports and Charts]
+flowchart LR
+    A[Input Dataset] --> B[Validation]
+    B --> C[Merge Sort]
+    C --> D[Knapsack]
+    D --> E[Dijkstra]
+    E --> F[Nearest Neighbour TSP]
+    F --> G[Delivery Results]
 ```
 
----
-
-## Repository Structure
+## 4. Project Structure
 
 ```text
 Mini-Courier-Planner/
-│
-├── algorithms/
-│   ├── __init__.py
-│   ├── sorting.py
-│   ├── knapsack.py
-│   ├── dijkstra.py
-│   └── tsp.py
-│
+├── algorithms/              # Core algorithm implementations
+│   ├── sorting.py           # Merge Sort
+│   ├── knapsack.py          # Dynamic Programming
+│   ├── dijkstra.py          # Shortest-path computation
+│   └── tsp.py               # Delivery route optimization
 ├── data/
-│   └── dataset.json
-│
+│   └── dataset.json         # Parcels and road network
 ├── utils/
-│   ├── __init__.py
-│   ├── validation.py
-│   └── visualization.py
-│
+│   ├── validation.py        # Dataset validation
+│   └── visualization.py     # Graph visualization
 ├── tests/
-│   ├── __init__.py
-│   ├── performance.py
-│   └── test_cases.py
-│
-├── results/
-│   ├── delivery_route.png
-│   ├── individual_performance.png
-│   ├── runtime_comparison.png
-│   ├── runtime_results.csv
-│   ├── delivery_report.txt
-│   ├── performance_report.txt
-│   └── test_report.txt
-│
-├── screenshots/
-│   ├── execution_part_1.png
-│   ├── execution_part_2.png
-│   ├── execution_summary.png
-│   ├── performance_output.png
-│   └── test_output.png
-│
-├── main.py
-├── requirements.txt
-├── .gitignore
-└── README.md
+│   ├── performance.py       # Runtime benchmarking
+│   └── test_cases.py        # Advanced correctness tests
+├── results/                 # Reports, graphs and runtime data
+├── screenshots/             # Execution and testing evidence
+├── main.py                  # Application entry point
+├── requirements.txt         # Project dependencies
+└── README.md                # Project documentation
 ```
 
-The modular architecture separates algorithm implementations, datasets, utility functions, testing modules and generated results to improve maintainability and readability.
+## 5. Setup and Execution
 
----
+**Requirements:** 
+Python 3.10 or newer
+Standard library only for all core algorithms and unit tests
+matplotlib for route maps, packing charts, benchmark plots, and terminal screenshot proofs
 
-## Dataset Configuration
+```
 
-The system uses a structured JSON dataset containing parcel information, vehicle capacity, warehouse location and road connections.
+Execute the following commands from the project root:
 
-**Dataset:** [dataset.json](data/dataset.json)
+| Command | Description |
+|---|---|
+| `python main.py` | Run the courier planning system |
+| `python -m tests.performance` | Generate runtime benchmarks and graphs |
+| `python -m tests.test_cases` | Execute advanced test cases |
 
-### Parcel Information
+## 6. Sample Dataset and Results
 
-| Parcel ID | Destination | Weight (kg) | Priority | Deadline (hours) |
+The default dataset contains six parcels, seven locations and ten
+undirected road connections, with a maximum vehicle capacity of 15 kg.
+
+| Parcel | Destination | Weight | Priority | Deadline |
 |---|---|---:|---:|---:|
-| P1 | A | 4 | 8 | 2 |
-| P2 | B | 6 | 10 | 1 |
-| P3 | C | 3 | 5 | 4 |
-| P4 | D | 5 | 7 | 3 |
-| P5 | E | 2 | 4 | 5 |
-| P6 | F | 4 | 9 | 2 |
+| P1 | A | 4 kg | 8 | 2h |
+| P2 | B | 6 kg | 10 | 1h |
+| P3 | C | 3 kg | 5 | 4h |
+| P4 | D | 5 kg | 7 | 3h |
+| P5 | E | 2 kg | 4 | 5h |
+| P6 | F | 4 kg | 9 | 2h |
 
-### Vehicle and Network Configuration
+### Optimization Results
 
-| Parameter | Value |
+| Parameter | Result |
 |---|---|
-| Starting Location | Warehouse |
-| Vehicle Capacity | 15 kg |
-| Total Parcels | 6 |
-| Total Locations | 7 |
-| Road Connections | 10 |
-| Graph Type | Undirected Weighted Graph |
+| Selected Parcels | P6, P1, P4, P5 |
+| Deferred Parcels | P2, P3 |
+| Vehicle Load | 15 / 15 kg |
+| Maximum Priority Score | 28 |
+| Vehicle Utilization | 100% |
+| Total Travel Distance | 30 km |
 
----
-
-## Installation and Execution
-
-### Prerequisites
-
-- Python 3
-- pip package manager
-- Git (for cloning the repository)
-
-### Step 1: Clone the Repository
-
-```bash
-git clone https://github.com/aradhyamathur266-crypto/Mini-Courier-Planner.git
-cd Mini-Courier-Planner
-```
-
-### Step 2: Create a Virtual Environment (Optional)
-
-```bash
-python -m venv .venv
-```
-
-Activate on Windows PowerShell:
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-### Step 3: Install Dependencies
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-### Step 4: Run the Courier Planner
-
-```bash
-python main.py
-```
-
-### Step 5: Run Performance Analysis
-
-```bash
-python -m tests.performance
-```
-
-### Step 6: Run Advanced Test Cases
-
-```bash
-python -m tests.test_cases
-```
-
-All commands should be executed from the project root directory.
-
----
-
-## Execution Results
-
-The following screenshots demonstrate the complete execution of the courier planning system.
-
-### Execution — Part 1
-
-<p align="center">
-    <img src="screenshots/execution_part_1.png" width="90%" alt="Courier Planner Execution Part 1">
-</p>
-
-### Execution — Part 2
-
-<p align="center">
-    <img src="screenshots/execution_part_2.png" width="90%" alt="Courier Planner Execution Part 2">
-</p>
-
-### Final Execution Summary
-
-<p align="center">
-    <img src="screenshots/execution_summary.png" width="90%" alt="Final Delivery Summary">
-</p>
-
-**Complete execution report:** [View Delivery Report](results/delivery_report.txt)
-
----
-
-## Route Visualization
-
-The delivery route is visualized using NetworkX and Matplotlib.
-
-The visualization highlights the warehouse, selected delivery destinations, other network locations and the roads used by the generated delivery route.
-
-<p align="center">
-    <img src="results/delivery_route.png" width="85%" alt="Optimized Delivery Route">
-</p>
-
-### Visualization Legend
-
-| Representation | Meaning |
-|---|---|
-| Orange Node | Warehouse |
-| Green Node | Selected Delivery Destination |
-| Grey Node | Other Network Location |
-| Blue Edge | Selected Delivery Route |
-| Edge Label | Road Distance |
-
-### Generated Delivery Route
+**Delivery Sequence**
 
 ```text
 Warehouse → A → D → E → F → Warehouse
 ```
 
-**Total Travel Distance: 30 km**
+**Actual Road Path**
 
----
+```text
+Warehouse → A → B → D → E → F → D → B → Warehouse
+```
 
-## Performance Analysis
+The system achieves full vehicle capacity utilization while maximizing
+the total priority score of the selected parcels.
 
-The performance of the implemented algorithms is evaluated using randomly generated datasets of increasing sizes.
+## 7. Performance Testing and Scalability
 
-A fixed random seed is used to support reproducible dataset generation. Each algorithm is executed five times, and the median execution time is recorded in milliseconds.
-
-### Dataset Categories
+Performance is evaluated using four randomly generated dataset categories.
+A fixed random seed supports reproducible dataset generation, and the
+median runtime of five executions is recorded for each algorithm.
 
 | Dataset | Parcels | Locations | Vehicle Capacity |
 |---|---:|---:|---:|
@@ -461,221 +216,61 @@ A fixed random seed is used to support reproducible dataset generation. Each alg
 | Large | 100 | 101 | 300 kg |
 | Extra Large | 200 | 201 | 600 kg |
 
-### Performance Benchmark Output
+The benchmarks demonstrate the effect of increasing dataset sizes on
+sorting, Dynamic Programming, shortest-path computation and route planning.
 
-<p align="center">
-    <img src="screenshots/performance_output.png" width="90%" alt="Performance Benchmark Output">
-</p>
+<details>
+<summary><b>Performance Benchmark Output</b></summary>
 
-### Combined Runtime Comparison
+<br>
 
-<p align="center">
-    <img src="results/runtime_comparison.png" width="85%" alt="Algorithm Runtime Comparison">
-</p>
+<img src="screenshots/performance_output.png" width="100%">
 
-The combined graph compares the execution times of all four algorithms across the selected dataset categories.
+</details>
 
-### Individual Algorithm Performance
+**Generated Files:** [Runtime CSV](results/runtime_results.csv) ·
+[Performance Report](results/performance_report.txt) ·
+[Runtime Comparison](results/runtime_comparison.png) ·
+[Individual Graphs](results/individual_performance.png)
 
-<p align="center">
-    <img src="results/individual_performance.png" width="90%" alt="Individual Algorithm Performance">
-</p>
+## 8. Testing and Validation
 
-Individual graphs provide a clearer representation of how each algorithm's execution time changes as the dataset size increases.
+The project includes four basic correctness checks and ten advanced
+test cases covering normal, boundary and invalid input conditions.
 
-### Performance Observations
-
-- Merge Sort has an efficient asymptotic growth rate of O(n log n).
-- Knapsack execution time depends on both the number of parcels and vehicle capacity.
-- Dijkstra's performance depends on the number of vertices and edges in the graph.
-- Nearest Neighbour TSP requires repeated shortest-path computations as the number of selected destinations increases.
-- Actual execution times depend on the dataset, hardware and runtime environment.
-
-**Generated Performance Files**
-
-- [Runtime Results CSV](results/runtime_results.csv)
-- [Performance Report](results/performance_report.txt)
-- [Combined Runtime Graph](results/runtime_comparison.png)
-- [Individual Performance Graphs](results/individual_performance.png)
-
----
-
-## Complexity Analysis
-
-| Algorithm | Technique | Time Complexity | Space Complexity |
-|---|---|---|---|
-| Merge Sort | Divide and Conquer | O(n log n) | O(n) |
-| 0/1 Knapsack | Dynamic Programming | O(nW) | O(nW) |
-| Dijkstra | Greedy / Graph | O((V + E) log V) | O(V + E) |
-| Nearest Neighbour TSP | Greedy Heuristic | O((k + 1)(V + E) log V + k²) | O(V + E + kV) |
-
-Where:
-
-- **n** = Number of parcels
-- **W** = Vehicle capacity
-- **V** = Number of graph vertices
-- **E** = Number of graph edges
-- **k** = Number of selected delivery destinations
-
-The TSP complexity includes repeated Dijkstra computations and destination selection.
-
----
-
-## Testing and Validation
-
-The project includes basic correctness verification and ten advanced test cases covering normal conditions, boundary conditions and invalid inputs.
-
-### Basic Correctness Verification
-
-| Algorithm | Verification |
+| Test Category | Coverage |
 |---|---|
-| Merge Sort | Correct deadline and priority ordering |
-| 0/1 Knapsack | Optimal package selection |
-| Dijkstra | Correct shortest-path distance |
-| Nearest Neighbour TSP | Valid delivery route and distance |
+| Sorting | Empty parcel list, deadline and priority ordering |
+| Package Selection | Zero, sufficient and insufficient capacity |
+| Graph Processing | Unreachable destinations |
+| Route Optimization | Single, empty and duplicate destinations |
+| Input Validation | Negative road distances |
 
-### Advanced Test Cases
+<details>
+<summary><b>Advanced Test Execution Report</b></summary>
 
-| Test ID | Test Scenario | Expected Result |
+<br>
+
+<img src="screenshots/test_output.png" width="90%">
+
+</details>
+
+[View Complete Test Report](results/test_report.txt)
+
+## 9. Assignment Phase Mapping
+
+| Phase | Implementation | Evidence |
 |---|---|---|
-| T01 | Empty parcel list | Returns empty list |
-| T02 | Deadline and priority ordering | Correct sorting order |
-| T03 | Zero vehicle capacity | No parcels selected |
-| T04 | Sufficient vehicle capacity | All parcels selected |
-| T05 | Insufficient vehicle capacity | No overweight selection |
-| T06 | Unreachable destination | Infinite distance |
-| T07 | Single destination route | Valid round trip |
-| T08 | Empty delivery route | Zero travel distance |
-| T09 | Duplicate destinations | Avoids repeated delivery stops |
-| T10 | Negative road distance | Rejects invalid input |
+| Phase 1 — Problem Design and Planning | Dataset configuration and road network | [Dataset](data/dataset.json) |
+| Phase 2 — Package Prioritization and Box Filling | Merge Sort and 0/1 Knapsack | [Sorting](algorithms/sorting.py), [Knapsack](algorithms/knapsack.py) |
+| Phase 3 — Route Maker and Graph Processing | Dijkstra and Nearest Neighbour TSP | [Route Visualization](results/delivery_route.png) |
+| Phase 4 — Performance Testing and Optimization | Benchmarking and correctness testing | [Runtime Results](results/runtime_results.csv), [Tests](tests/test_cases.py) |
+| Phase 5 — Final Report and Demonstration | Integrated application and execution evidence | [Execution Report](results/delivery_report.txt), [Screenshots](screenshots/) |
 
-### Advanced Testing Output
 
-<p align="center">
-    <img src="screenshots/test_output.png" width="85%" alt="Advanced Test Report">
-</p>
 
-### Input Validation
+**Name:** Aradhya Mathur
+**RollNo:** 2501410029
+**Course:** B.Tech CSE (Cybersecurity), Sem 3, Sec A
+**Subject:** Design and Analysis of Algorithms (ETCCDA302)  
 
-The validation module checks important dataset constraints, including:
-
-- Required dataset fields
-- Valid vehicle capacity
-- Positive parcel weights
-- Valid priority scores and deadlines
-- Unique parcel identifiers
-- Valid warehouse and destination locations
-- Positive road distances
-
-**Complete test report:** [View Test Report](results/test_report.txt)
-
----
-
-## Final Results
-
-The courier planner generates the following results for the sample dataset:
-
-| Parameter | Result |
-|---|---|
-| Total Incoming Parcels | 6 |
-| Selected Parcels | 4 |
-| Deferred Parcels | 2 |
-| Selected Parcel IDs | P6, P1, P4, P5 |
-| Deferred Parcel IDs | P2, P3 |
-| Maximum Vehicle Capacity | 15 kg |
-| Total Selected Weight | 15 kg |
-| Vehicle Utilization | 100% |
-| Maximum Priority Score | 28 |
-| Total Travel Distance | 30 km |
-
-### Final Delivery Sequence
-
-```text
-Warehouse → A → D → E → F → Warehouse
-```
-
-The system achieves complete vehicle capacity utilization while maximizing the total priority score of selected parcels and generating an approximate delivery route through their destinations.
-
----
-
-## Limitations and Future Scope
-
-### Current Limitations
-
-- The system considers a single delivery vehicle.
-- Road distances are static.
-- Real-time traffic conditions are not considered.
-- The Nearest Neighbour heuristic does not guarantee a globally optimal route.
-- Delivery deadlines influence parcel prioritization but are not enforced as route constraints.
-
-### Future Enhancements
-
-- Multi-vehicle delivery optimization.
-- Real-time traffic and mapping integration.
-- Time-window-based delivery scheduling.
-- Alternative route optimization algorithms.
-- Interactive web-based delivery dashboard.
-- Dynamic parcel and road network updates.
-
----
-
-## Technologies Used
-
-| Technology | Purpose |
-|---|---|
-| Python | Core application development |
-| JSON | Structured dataset storage |
-| NetworkX | Graph representation and visualization |
-| Matplotlib | Route and performance visualization |
-| heapq | Priority queue for Dijkstra's Algorithm |
-| CSV | Runtime result storage |
-| Git and GitHub | Version control and project documentation |
-
----
-
-## Conclusion
-
-Mini-Courier Planner demonstrates how multiple algorithm design techniques can be integrated to address practical courier and logistics optimization challenges.
-
-By combining Merge Sort, 0/1 Knapsack, Dijkstra's Algorithm and the Nearest Neighbour TSP heuristic, the system provides a structured approach to parcel prioritization, capacity optimization, shortest-path computation and delivery route planning.
-
-The project further demonstrates the importance of algorithm correctness, complexity analysis, modular programming, performance evaluation and graphical representation in developing efficient computational solutions.
-
----
-
-## Academic Information
-
-| Parameter | Details |
-|---|---|
-| Project | Mini-Courier Planner |
-| Course | Design and Analysis of Algorithms |
-| Course Code | ETCCDA302 |
-| Programme | B.Tech Computer Science and Engineering |
-| Specialization | Cybersecurity |
-| University | K.R. Mangalam University |
-| Faculty | Dr. Shweta Agarwal |
-| Project Type | Individual Capstone Project |
-
----
-
-## Developer
-
-**Aradhya Mathur**
-
-B.Tech Computer Science and Engineering (Cybersecurity)
-
-K.R. Mangalam University
-
-[GitHub Profile](https://github.com/aradhyamathur266-crypto)
-
----
-
-<div align="center">
-
-**Mini-Courier Planner**
-
-*Applying algorithmic intelligence to efficient delivery planning.*
-
-Developed as part of the Design and Analysis of Algorithms Capstone Project.
-
-</div>
