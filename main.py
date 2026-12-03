@@ -1,17 +1,18 @@
 import json
 import time
 from pathlib import Path
-from validation import validate_dataset
-from visualization import visualize_route
-from sorting import merge_sort
-from knapsack import knapsack
-from dijkstra import build_graph, dijkstra, reconstruct_path
-from tsp import nearest_neighbour
+
+from algorithms.sorting import merge_sort
+from algorithms.knapsack import knapsack
+from algorithms.dijkstra import build_graph, dijkstra, reconstruct_path
+from algorithms.tsp import nearest_neighbour
+from utils.visualization import visualize_route
+from utils.validation import validate_dataset
 
 
 def main():
 
-    dataset = Path(__file__).parent / "dataset.json"
+    dataset = Path(__file__).parent / "data" / "dataset.json"
 
     with open(dataset, "r") as file:
         data = json.load(file)

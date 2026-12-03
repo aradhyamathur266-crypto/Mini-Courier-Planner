@@ -6,15 +6,14 @@ from statistics import median
 
 import matplotlib.pyplot as plt
 
-from sorting import merge_sort
-from knapsack import knapsack
-from dijkstra import build_graph, dijkstra
-from tsp import nearest_neighbour
-
+from algorithms.sorting import merge_sort
+from algorithms.knapsack import knapsack
+from algorithms.dijkstra import build_graph, dijkstra
+from algorithms.tsp import nearest_neighbour
 
 random.seed(42)
 
-RESULTS = Path(__file__).parent / "results"
+RESULTS = Path(__file__).resolve().parent.parent / "results"
 RESULTS.mkdir(exist_ok=True)
 
 

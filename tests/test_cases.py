@@ -1,9 +1,8 @@
-from sorting import merge_sort
-from knapsack import knapsack
-from dijkstra import build_graph, dijkstra
-from tsp import nearest_neighbour
-from validation import validate_dataset
-
+from algorithms.sorting import merge_sort
+from algorithms.knapsack import knapsack
+from algorithms.dijkstra import build_graph, dijkstra
+from algorithms.tsp import nearest_neighbour
+from utils.validation import validate_dataset
 
 def run_tests():
 

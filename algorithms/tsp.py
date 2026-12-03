@@ -1,4 +1,4 @@
-from dijkstra import dijkstra, reconstruct_path
+from algorithms.dijkstra import dijkstra, reconstruct_path
 
 
 def nearest_neighbour(graph, warehouse, destinations):

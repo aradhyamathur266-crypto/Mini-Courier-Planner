@@ -112,7 +112,7 @@ def visualize_route(roads, warehouse, selected,
     plt.tight_layout()
 
     # Save visualization
-    results = Path(__file__).parent / "results"
+    results = Path(__file__).resolve().parent.parent / "results"
     results.mkdir(exist_ok=True)
 
     plt.savefig(
