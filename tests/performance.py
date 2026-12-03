@@ -54,7 +54,7 @@ def generate_dataset(n):
     return parcels, build_graph(roads), capacity
 
 
-# Measure median execution time in milliseconds
+# Measure median execution time
 def measure(function, *args):
 
     timings = []
@@ -69,8 +69,10 @@ def measure(function, *args):
     return median(timings)
 
 
-# Basic correctness tests
+# Algorithm correctness verification
 def correctness_tests():
+
+    print("\n--- Algorithm Correctness Verification ---")
 
     parcels = [
         {"id": "P1", "weight": 2, "priority": 3,
@@ -83,17 +85,24 @@ def correctness_tests():
          "deadline": 3, "destination": "C"}
     ]
 
+    # Merge Sort
     ordered = merge_sort(parcels)
 
     assert [p["id"] for p in ordered] == [
         "P2", "P1", "P3"
     ]
 
+    print("[PASS] Merge Sort - Correct parcel prioritization")
+
+    # Knapsack
     selected, weight, priority = knapsack(parcels, 5)
 
     assert weight == 5
     assert priority == 8
 
+    print("[PASS] 0/1 Knapsack - Optimal package selection")
+
+    # Dijkstra
     graph = build_graph([
         ["Warehouse", "A", 2],
         ["A", "B", 3],
@@ -104,6 +113,9 @@ def correctness_tests():
 
     assert distances["B"] == 5
 
+    print("[PASS] Dijkstra - Correct shortest distance")
+
+    # TSP
     route, distance, path = nearest_neighbour(
         graph, "Warehouse", ["A", "B"]
     )
@@ -111,12 +123,22 @@ def correctness_tests():
     assert route == ["Warehouse", "A", "B", "Warehouse"]
     assert distance == 10
 
-    print("All four correctness tests PASSED!")
+    print("[PASS] Nearest Neighbour TSP - Valid delivery route")
+
+    print("Result: 4/4 correctness tests passed.")
 
 
 def performance_test():
 
-    sizes = [10, 25, 50, 100, 200]
+    datasets = {
+        "Small": 10,
+        "Medium": 50,
+        "Large": 100,
+        "Extra Large": 200
+    }
+
+    labels = list(datasets.keys())
+    sizes = list(datasets.values())
 
     results = {
         "Merge Sort": [],
@@ -125,19 +147,42 @@ def performance_test():
         "Nearest Neighbour TSP": []
     }
 
-    print("\nMINI-COURIER PLANNER")
-    print("PERFORMANCE ANALYSIS")
-    print("=" * 75)
+    print("=" * 78)
+    print("                       MINI-COURIER PLANNER")
+    print("                   ALGORITHM PERFORMANCE ANALYSIS")
+    print("=" * 78)
+
+    print("Benchmark Method: Median of 5 executions")
+    print("Runtime Unit: Milliseconds (ms)")
 
     correctness_tests()
 
-    print("\nExecution times in milliseconds")
-    print("-" * 75)
+    # Dataset information
+    print("\n--- Dataset Configuration ---")
 
-    print(f"{'Size':<10}{'Merge Sort':<15}"
-          f"{'Knapsack':<15}{'Dijkstra':<15}{'TSP':<15}")
+    for category, n in datasets.items():
+        print(
+            f"{category:<12}: {n:>3} parcels | "
+            f"{n + 1:>3} locations | "
+            f"Capacity: {n * 3} kg"
+        )
 
-    for n in sizes:
+    # Runtime comparison
+    print("\n--- Algorithm Runtime Comparison (ms) ---")
+
+    print("-" * 78)
+
+    print(
+        f"{'Dataset':<15}"
+        f"{'Merge Sort':<15}"
+        f"{'Knapsack':<15}"
+        f"{'Dijkstra':<15}"
+        f"{'TSP':<15}"
+    )
+
+    print("-" * 78)
+
+    for category, n in datasets.items():
 
         parcels, graph, capacity = generate_dataset(n)
 
@@ -151,7 +196,9 @@ def performance_test():
             p["destination"] for p in selected
         ]
 
-        sort_time = measure(merge_sort, parcels)
+        sort_time = measure(
+            merge_sort, parcels
+        )
 
         knapsack_time = measure(
             knapsack, ordered, capacity
@@ -173,10 +220,15 @@ def performance_test():
         results["Dijkstra"].append(dijkstra_time)
         results["Nearest Neighbour TSP"].append(tsp_time)
 
-        print(f"{n:<10}{sort_time:<15.4f}"
-              f"{knapsack_time:<15.4f}"
-              f"{dijkstra_time:<15.4f}"
-              f"{tsp_time:<15.4f}")
+        print(
+            f"{category:<15}"
+            f"{sort_time:<15.4f}"
+            f"{knapsack_time:<15.4f}"
+            f"{dijkstra_time:<15.4f}"
+            f"{tsp_time:<15.4f}"
+        )
+
+    print("-" * 78)
 
     # Save runtime results as CSV
     with open(
@@ -188,31 +240,48 @@ def performance_test():
         writer = csv.writer(file)
 
         writer.writerow([
-            "Dataset Size",
+            "Dataset Category",
+            "Number of Parcels",
+            "Vehicle Capacity (kg)",
             *results.keys()
         ])
 
-        for i, n in enumerate(sizes):
+        for i, (category, n) in enumerate(datasets.items()):
+
             writer.writerow([
+                category,
                 n,
-                *[values[i] for values in results.values()]
+                n * 3,
+                *[
+                    round(values[i], 6)
+                    for values in results.values()
+                ]
             ])
 
     # Combined runtime comparison chart
     plt.figure(figsize=(10, 6))
 
     for algorithm, values in results.items():
+
         plt.plot(
             sizes,
             values,
             marker="o",
             linewidth=2,
+            markersize=7,
             label=algorithm
         )
 
-    plt.title("Mini-Courier Planner: Runtime Comparison")
-    plt.xlabel("Number of Parcels")
+    plt.title(
+        "Mini-Courier Planner: Runtime Comparison",
+        fontsize=14,
+        fontweight="bold"
+    )
+
+    plt.xlabel("Dataset Size")
     plt.ylabel("Execution Time (ms)")
+    plt.xticks(sizes, labels)
+
     plt.legend()
     plt.grid(alpha=0.3)
     plt.tight_layout()
@@ -225,20 +294,40 @@ def performance_test():
     plt.close()
 
     # Individual algorithm performance charts
-    fig, axes = plt.subplots(2, 2, figsize=(12, 8))
+    fig, axes = plt.subplots(
+        2, 2, figsize=(12, 8)
+    )
 
     for ax, (algorithm, values) in zip(
         axes.flat, results.items()
     ):
 
-        ax.plot(sizes, values, marker="o")
-        ax.set_title(algorithm)
+        ax.plot(
+            sizes,
+            values,
+            marker="o",
+            linewidth=2,
+            markersize=6
+        )
+
+        ax.set_title(
+            algorithm,
+            fontweight="bold"
+        )
+
         ax.set_xlabel("Dataset Size")
         ax.set_ylabel("Runtime (ms)")
+        ax.set_xticks(sizes)
+        ax.set_xticklabels(labels, fontsize=9)
         ax.grid(alpha=0.3)
 
-    fig.suptitle("Individual Algorithm Performance")
-    plt.tight_layout()
+    fig.suptitle(
+        "Individual Algorithm Performance",
+        fontsize=16,
+        fontweight="bold"
+    )
+
+    plt.tight_layout(rect=[0, 0, 1, 0.95])
 
     plt.savefig(
         RESULTS / "individual_performance.png",
@@ -247,8 +336,15 @@ def performance_test():
 
     plt.close()
 
-    print("\nPerformance testing completed successfully!")
-    print("Runtime data and charts saved in results folder.")
+    # Final summary
+    print("\n--- Generated Results ---")
+    print("[SAVED] runtime_results.csv")
+    print("[SAVED] runtime_comparison.png")
+    print("[SAVED] individual_performance.png")
+
+    print("=" * 78)
+    print("                 PERFORMANCE TESTING COMPLETED")
+    print("=" * 78)
 
 
 if __name__ == "__main__":

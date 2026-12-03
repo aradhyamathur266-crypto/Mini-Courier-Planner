@@ -10,6 +10,19 @@ from utils.visualization import visualize_route
 from utils.validation import validate_dataset
 
 
+def display_parcels(parcels, ranked=False):
+
+    for i, p in enumerate(parcels, 1):
+
+        prefix = f"#{i}: " if ranked else ""
+
+        print(
+            f"  {prefix}Parcel({p['id']} -> {p['destination']} | "
+            f"Weight: {p['weight']}kg, "
+            f"Priority: {p['priority']}, "
+            f"Due in: {p['deadline']}h)"
+        )
+
 def main():
 
     dataset = Path(__file__).parent / "data" / "dataset.json"
@@ -24,115 +37,91 @@ def main():
     warehouse = data["warehouse"]
     graph = build_graph(data["roads"])
 
-    runtimes = {}
+    print("=" * 78)
+    print("                      MINI-COURIER PLANNER")
+    print("=" * 78)
 
-    print("=" * 65)
-    print("             MINI-COURIER PLANNER")
-    print("       Intelligent Delivery Optimization System")
-    print("=" * 65)
+    # Road network
+    print("\n--- CITY ROAD NETWORK ---")
 
-    print(f"\nTotal Parcels: {len(parcels)}")
-    print(f"Vehicle Capacity: {capacity} kg")
-    print(f"Starting Location: {warehouse}")
+    for node, neighbours in graph.items():
+        connections = ", ".join(
+            f"{destination} ({distance} km)"
+            for destination, distance in neighbours
+        )
+        print(f"{node:<12} -> {connections}")
 
-    # PHASE 1: Parcel Prioritization
+    print(f"\nVehicle Capacity: {capacity} kg | Total Parcels: {len(parcels)}")
 
-    start = time.perf_counter()
+    # Incoming parcels
+    print("\n--- INCOMING PARCELS ---")
+    display_parcels(parcels)
+
+    # Merge Sort
+    print("\n--- STEP 1: PARCEL PRIORITIZATION (MERGE SORT) ---")
+
     sorted_parcels = merge_sort(parcels)
-    runtimes["Merge Sort"] = time.perf_counter() - start
+    display_parcels(sorted_parcels, ranked=True)
 
-    print("\n1. PARCEL PRIORITIZATION - MERGE SORT")
-    print("-" * 65)
-
-    print(f"{'ID':<10}{'Destination':<15}{'Weight':<10}"
-          f"{'Priority':<10}{'Deadline'}")
-
-    for p in sorted_parcels:
-        print(f"{p['id']:<10}{p['destination']:<15}"
-              f"{p['weight']:<10}{p['priority']:<10}"
-              f"{p['deadline']}")
-
-    # PHASE 2: Package Selection
-
-    start = time.perf_counter()
+    # Knapsack
+    print("\n--- STEP 2: OPTIMAL PACKAGE SELECTION (0/1 KNAPSACK) ---")
 
     selected, weight, priority = knapsack(
-        sorted_parcels, capacity
+        sorted_parcels,
+        capacity,
+        show_table=True
     )
-
-    runtimes["Knapsack"] = time.perf_counter() - start
-
-    print("\n2. OPTIMAL PACKAGE SELECTION - 0/1 KNAPSACK")
-    print("-" * 65)
-
-    for p in selected:
-        print(f"{p['id']} | Destination: {p['destination']} "
-              f"| Weight: {p['weight']} kg "
-              f"| Priority: {p['priority']}")
 
     selected_ids = {p["id"] for p in selected}
 
-    rejected = [
+    deferred = [
         p["id"] for p in parcels
         if p["id"] not in selected_ids
     ]
 
-    print(f"\nSelected Parcels: {len(selected)}")
-    print(f"Deferred Parcels: {', '.join(rejected) or 'None'}")
-    print(f"Total Weight: {weight} kg")
-    print(f"Maximum Priority Score: {priority}")
-    print(f"Remaining Capacity: {capacity - weight} kg")
-    print(f"Capacity Utilization: {weight / capacity * 100:.2f}%")
+    print("\nSelected Parcels:", ", ".join(p["id"] for p in selected))
+    print("Deferred Parcels:", ", ".join(deferred) or "None")
+    print(f"Vehicle Load: {weight}/{capacity} kg")
+    print(f"Maximum Priority: {priority}")
+    print(f"Vehicle Utilization: {weight / capacity * 100:.2f}%")
 
-    # PHASE 3: Shortest Path Calculation
-
-    start = time.perf_counter()
+    # Dijkstra
+    print("\n--- STEP 3: SHORTEST PATHS (DIJKSTRA) ---")
 
     distances, parents = dijkstra(graph, warehouse)
 
-    runtimes["Dijkstra"] = time.perf_counter() - start
-
-    print("\n3. SHORTEST PATHS - DIJKSTRA'S ALGORITHM")
-    print("-" * 65)
+    print(f"{'Destination':<14}{'Distance':<12}Shortest Path")
 
     for node in sorted(distances):
+
         if node == warehouse:
             continue
 
         if distances[node] == float("inf"):
-            print(f"{node}: Unreachable")
+            print(f"{node:<14}{'INF':<12}Unreachable")
         else:
             path = reconstruct_path(parents, node)
 
-            print(f"{node}: {distances[node]} km | "
+            print(f"{node:<14}"
+                  f"{str(distances[node]) + ' km':<12}"
                   f"{' -> '.join(path)}")
 
-    # PHASE 4: Delivery Route Optimization
+    # TSP
+    print("\n--- STEP 4: DELIVERY ROUTE (NEAREST NEIGHBOUR TSP) ---")
 
-    destinations = [
-        p["destination"] for p in selected
-    ]
-
-    start = time.perf_counter()
+    destinations = [p["destination"] for p in selected]
 
     route, total_distance, detailed_path = nearest_neighbour(
-        graph, warehouse, destinations
+        graph,
+        warehouse,
+        destinations
     )
 
-    runtimes["Nearest Neighbour TSP"] = (
-        time.perf_counter() - start
-    )
+    print("Delivery Stops:", " -> ".join(route))
+    print("Actual Path:", " -> ".join(detailed_path))
+    print(f"Total Distance: {total_distance} km")
 
-    print("\n4. DELIVERY ROUTE - TSP APPROXIMATION")
-    print("-" * 65)
-
-    print("Delivery Stops:")
-    print(" -> ".join(route))
-
-    print("\nActual Road Path:")
-    print(" -> ".join(detailed_path))
-
-    print(f"\nTotal Travel Distance: {total_distance} km")
+    # Visualization
     visualize_route(
         data["roads"],
         warehouse,
@@ -140,36 +129,27 @@ def main():
         detailed_path,
         total_distance
     )
-    # PHASE 5: Performance Analysis
 
-    print("\n5. ALGORITHM PERFORMANCE REPORT")
-    print("-" * 65)
+    # Final summary
+    print("\n--- FINAL DELIVERY SUMMARY ---")
 
-    for algorithm, runtime in runtimes.items():
-        print(f"{algorithm:<25}: {runtime * 1000:.6f} ms")
+    print(f"{'Total Parcels':<24}: {len(parcels)}")
+    print(f"{'Selected Parcels':<24}: {len(selected)}")
+    print(f"{'Deferred Parcels':<24}: {len(deferred)}")
+    print(f"{'Vehicle Load':<24}: {weight}/{capacity} kg")
+    print(f"{'Vehicle Utilization':<24}: {weight / capacity * 100:.2f}%")
+    print(f"{'Maximum Priority':<24}: {priority}")
+    print(f"{'Total Travel Distance':<24}: {total_distance} km")
 
-    print("\nTIME COMPLEXITY")
-    print("-" * 65)
-
-    print("Merge Sort       : O(n log n)")
-    print("0/1 Knapsack     : O(nW)")
-    print("Dijkstra         : O((V + E) log V)")
-    print("Integrated TSP   : O((k+1)(V+E) log V + k^2)")
-
-    print("\nFINAL DELIVERY SUMMARY")
-    print("-" * 65)
-
-    print(f"Parcels Selected: {len(selected)}/{len(parcels)}")
-    print(f"Vehicle Load: {weight}/{capacity} kg")
-    print(f"Total Priority: {priority}")
-    print(f"Delivery Distance: {total_distance} km")
-
-    print("\nCourier Planning Completed Successfully!")
-    print("=" * 65)
+    print("=" * 78)
+    print("             DELIVERY PLANNING COMPLETED SUCCESSFULLY")
+    print("=" * 78)
 
 
 if __name__ == "__main__":
+
     try:
         main()
+
     except (ValueError, KeyError, TypeError, OSError) as error:
         print(f"\nError: {error}")
