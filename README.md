@@ -15,45 +15,6 @@ route optimization using fundamental algorithm design techniques.
   <b>4 Parcels Selected &nbsp; | &nbsp; 100% Vehicle Utilization &nbsp; | &nbsp; 30 km Delivery Route</b>
 </p>
 
-<details>
-<summary><b>View Complete Execution Output</b></summary>
-
-<br>
-
-**Part 1 — Dataset and Algorithm Processing**
-
-<img src="screenshots/execution_part_1.png" width="100%">
-
-**Part 2 — Package Selection and Route Optimization**
-
-<img src="screenshots/execution_part_2.png" width="100%">
-
-**Final Execution Summary**
-
-<img src="screenshots/execution_summary.png" width="80%">
-
-[Complete Execution Report](results/delivery_report.txt)
-
-</details>
-
-<details>
-<summary><b>View Performance and Scalability Graphs</b></summary>
-
-<br>
-
-**Combined Runtime Comparison**
-
-<img src="results/runtime_comparison.png" width="90%">
-
-**Individual Algorithm Performance**
-
-<img src="results/individual_performance.png" width="90%">
-
-[Runtime Dataset](results/runtime_results.csv)
-
-</details>
-
----
 
 ## 1. Problem Statement
 
